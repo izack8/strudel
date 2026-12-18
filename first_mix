@@ -1,0 +1,59 @@
+samples('github:algorave-dave/samples')
+samples('github:tidalcycles/dirt-samples')
+setcpm(140/4)   
+const gainnn = [
+  "2",
+  "{0.75 2.5}*4",
+  "{0.75 2.5!9 0.75 2.5!5 0.75 2.5 0.75 2.5!7 0.75 2.5!3 <2.5 0.75> 2.5}%16",
+]
+
+const Structures = [
+  "~",
+  "x*4",
+  "{x ~!9 x ~!5 x ~ x ~!7 x ~!3 < ~ x > ~}%16",
+]
+
+const gooo = 0
+// off/on
+
+// bassline: note("[c, g]!16 [d, g]!16 [eb, g]!16 [ab, eb]!8 [em, d]!8")
+//   .sound("saw")
+//   .slow(8)
+//   .postgain(2)
+//   .room(0.6)
+//   .lpf(slider(300, 300, 2000))
+//   .room(0.4)
+//   .postgain(pick(gainnn, gooo))
+//   ._punchcard({height:200, width:1670})
+
+const arpeggiator = [
+  "{c g eb d}%16",
+  "{d g eb d}%16",
+  "{eb g eb d}%16",
+  "{ab g eb d}%16",
+]
+
+main_arp: note(pick(arpeggiator, "<0 1 2 3>".slow(2)))//.rev()
+  .sound("supersaw")
+  .lpf(300)
+  .sustain(0.5).release(0.01).attack(0)
+  .room(0.6)
+  .lpenv(slider(1.25,1.25,6))
+  .postgain(1) // original: pick(minnn, gooo), see note below
+  ._punchcard({height:200, width:1670})
+
+drums: stack(
+  s("tech:5")
+    .postgain(6)
+    .pcurve(2)
+    .pdec(1)
+    .struct(pick(Structures, gooo)),
+
+  s("[~ ~ ~ ~] [~ ~ ~ ~] [~ ~ ~ ~] [~ ~ ~ ~]")
+    .bank("sakatadpm48")
+  .pcurve(2)
+)
+._punchcard({height:200, width:1670})
+
+
+
